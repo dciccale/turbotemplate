@@ -1,4 +1,4 @@
-import { pretty, render } from "@react-email/render";
+import { pretty, render } from "react-email";
 import { WelcomeEmail, type WelcomeEmailProps } from "./emails/welcome-email";
 
 export async function renderWelcomeEmail(

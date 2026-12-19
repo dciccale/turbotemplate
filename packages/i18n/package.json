@@ -20,17 +20,17 @@
   },
   "dependencies": {
     "negotiator": "^1.1.0",
-    "intl-messageformat": "^12.1.4",
-    "@formatjs/icu-messageformat-parser": "^3.5.22",
-    "@clerk/localizations": "^4.24.5"
+    "intl-messageformat": "^12.2.2",
+    "@formatjs/icu-messageformat-parser": "^3.5.23",
+    "@clerk/localizations": "^4.30.0"
   },
   "devDependencies": {
     "@types/negotiator": "^0.6.5",
-    "vitest": "^5.1.0",
-    "typescript": "^7.0.2",
-    "@types/node": "^26.6.6",
-    "@babel/parser": "^8.1.0",
-    "@biomejs/biome": "2.6.5"
+    "vitest": "^5.1.2",
+    "typescript": "^7.1.2",
+    "@types/node": "^26.6.12",
+    "@babel/parser": "^8.1.9",
+    "@biomejs/biome": "2.6.11"
   },
   "bin": {
     "check-ui-copy": "./src/scan.ts"

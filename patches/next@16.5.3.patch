@@ -1,26 +1,28 @@
 diff --git a/dist/build/templates/app-page-runtime.js b/dist/build/templates/app-page-runtime.js
 --- a/dist/build/templates/app-page-runtime.js
 +++ b/dist/build/templates/app-page-runtime.js
-@@ -480,7 +480,8 @@
+@@ -479,7 +479,9 @@
          };
          try {
              const varyHeader = routeModule.getVaryHeader(resolvedPathname, interceptionRoutePatterns);
 -            res.setHeader('Vary', varyHeader);
 +            const existingVary = res.getHeader('Vary');
-+            res.setHeader('Vary', existingVary ? `${existingVary}, ${varyHeader}` : varyHeader);
++            const fields = [existingVary, varyHeader].filter(Boolean).join(',').split(/\s*,\s*/);
++            res.setHeader('Vary', Array.from(new Map(fields.map((field)=>[field.toLowerCase(), field])).values()).join(', '));
              const invokeRouteModule = async (span, context, renderOperation)=>{
-                 const nextReq = new _node.NodeNextRequest(req);
-                 const nextRes = new _node.NodeNextResponse(res);
+                 const result = renderOperation === 'prerender' ? routeModule.prerender(context) : routeModule.render(new _node.NodeNextRequest(req), new _node.NodeNextResponse(res), context);
+                 return result.finally(()=>{
 diff --git a/dist/esm/build/templates/app-page-runtime.js b/dist/esm/build/templates/app-page-runtime.js
 --- a/dist/esm/build/templates/app-page-runtime.js
 +++ b/dist/esm/build/templates/app-page-runtime.js
-@@ -503,7 +503,8 @@
+@@ -506,7 +506,9 @@
          };
          try {
              const varyHeader = routeModule.getVaryHeader(resolvedPathname, interceptionRoutePatterns);
 -            res.setHeader('Vary', varyHeader);
 +            const existingVary = res.getHeader('Vary');
-+            res.setHeader('Vary', existingVary ? `${existingVary}, ${varyHeader}` : varyHeader);
++            const fields = [existingVary, varyHeader].filter(Boolean).join(',').split(/\s*,\s*/);
++            res.setHeader('Vary', Array.from(new Map(fields.map((field)=>[field.toLowerCase(), field])).values()).join(', '));
              const invokeRouteModule = async (span, context, renderOperation)=>{
-                 const nextReq = new NodeNextRequest(req);
-                 const nextRes = new NodeNextResponse(res);
+                 const result = renderOperation === 'prerender' ? routeModule.prerender(context) : routeModule.render(new NodeNextRequest(req), new NodeNextResponse(res), context);
+                 return result.finally(()=>{

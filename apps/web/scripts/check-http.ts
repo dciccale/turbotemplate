@@ -14,6 +14,8 @@ assert.ok(
   "Home must vary by Accept-Language",
 );
 assert.ok(vary.includes("cookie"), "Home must vary by Cookie");
+assert.ok(vary.includes("rsc"), "Home must preserve the Next.js RSC field");
+assert.equal(new Set(vary).size, vary.length, "Vary fields must be unique");
 const spanish = await request("/?campaign=test", { "accept-language": "es" });
 assert.equal(spanish.status, 307);
 assert.equal(

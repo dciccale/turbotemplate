@@ -1,3 +1,5 @@
+import { type Locale, product } from "@turbotemplate/i18n";
+import { emailText } from "@turbotemplate/i18n/email";
 import {
   Body,
   Button,
@@ -9,9 +11,7 @@ import {
   Preview,
   Section,
   Text,
-} from "@react-email/components";
-import { type Locale, product } from "@turbotemplate/i18n";
-import { emailText } from "@turbotemplate/i18n/email";
+} from "react-email";
 
 export type WelcomeEmailProps = {
   locale?: Locale;
