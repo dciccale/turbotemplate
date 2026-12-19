@@ -116,6 +116,17 @@ APP_ORIGIN=http://localhost:3001 bunx turbo run test:browser --filter=web
 
 The tests cover cache headers, keyboard language selection, mobile navigation, theme persistence, the FAQ, and copying the setup commands.
 
+### Visual regression tests
+
+The public browser suite compares the homepage and logo strip with [reviewed screenshots](apps/web/browser/screenshots). It checks light mode in English on desktop, dark mode in Spanish on mobile, and the logo layout at 320 and 768 pixels. Inspect failures in `apps/web/.next/playwright` or download the `visual-differences` artifact from CI.
+
+Chromium renders text differently on macOS and Linux. The update command writes only the current platform’s screenshots. After an intentional design change, update and review both sets. CI uses Linux.
+
+```sh
+APP_ORIGIN=http://localhost:3001 bunx turbo run build --filter=web
+bun run --filter web test:browser visual.pw.ts --update-snapshots
+```
+
 ### Signed-in browser test
 
 Use an existing account in your Clerk development instance and a working Convex deployment. Configure the app as described in [the app setup](apps/app/.env.example). Set `E2E_CLERK_USER_EMAIL` in your shell or in `apps/app/.env.local`. Run these commands from the root with port 3211 available.

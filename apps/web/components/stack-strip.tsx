@@ -55,11 +55,11 @@ const tools = [
 export function StackStrip({ label }: { label: string }) {
   return (
     <section aria-label={label} className="border-y bg-card/40">
-      <div className="marketing-container flex max-w-sm flex-wrap items-center justify-center gap-x-3 gap-y-6 py-9 text-foreground/75 max-[360px]:gap-x-2 sm:max-w-lg md:max-w-none md:justify-between md:py-11">
+      <div className="marketing-container flex max-w-sm flex-wrap items-center justify-center gap-x-3 gap-y-6 py-9 text-foreground/75 max-[360px]:gap-x-2 sm:max-w-lg md:max-w-none md:justify-between md:gap-x-1.5 md:py-11">
         {tools.map(([name, mark]) => (
           <span
             key={name}
-            className="inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-[650] tracking-[-0.045em] sm:text-base lg:text-xl"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-[650] tracking-[-0.045em] max-[360px]:gap-1 max-[360px]:text-[11px] sm:text-base lg:text-xl"
           >
             <svg
               className="size-4 shrink-0 sm:size-5 lg:size-6"
@@ -72,7 +72,7 @@ export function StackStrip({ label }: { label: string }) {
             {name}
           </span>
         ))}
-        <span className="text-xl leading-none font-extrabold tracking-[-0.07em] sm:text-2xl lg:text-3xl">
+        <span className="text-xl leading-none font-extrabold tracking-[-0.07em] max-[360px]:text-lg sm:text-2xl lg:text-3xl">
           {"stripe"}
         </span>
       </div>
