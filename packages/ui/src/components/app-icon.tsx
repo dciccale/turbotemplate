@@ -1,15 +1,18 @@
-
-export function AppIcon() {
+export const markPath =
+  "M0 29 10 3h7L7 29zm10 0L20 3h7L17 29zm10 0L30 3h6L26 29z";
+export function AppIcon({
+  className = "size-7 text-brand",
+}: {
+  className?: string;
+}) {
   return (
     <svg
-     xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"
+      viewBox="0 0 36 32"
+      fill="currentColor"
+      className={className}
+      aria-hidden="true"
     >
-      <circle
-        cx="12"
-        cy="12"
-        r="10"
-      />
-      <path d="M13 4 L7 13 H11 L9 20 L17 11 H12 Z" fill="currentColor" stroke="none"></path>
+      <path d={markPath} />
     </svg>
   );
 }

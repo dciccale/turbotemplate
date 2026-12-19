@@ -29,236 +29,144 @@ import { useFormatter, useTranslations } from "next-intl";
 import * as React from "react";
 import { Area, AreaChart, CartesianGrid, XAxis } from "recharts";
 import { Copy } from "@/components/copy";
-import { useIsMobile } from "@/hooks/use-mobile";
+import visitors from "../app/visitors.json";
 
-export const description = "An interactive area chart";
-
-const chartData = [
-  { date: "2024-04-01", desktop: 222, mobile: 150 },
-  { date: "2024-04-02", desktop: 97, mobile: 180 },
-  { date: "2024-04-03", desktop: 167, mobile: 120 },
-  { date: "2024-04-04", desktop: 242, mobile: 260 },
-  { date: "2024-04-05", desktop: 373, mobile: 290 },
-  { date: "2024-04-06", desktop: 301, mobile: 340 },
-  { date: "2024-04-07", desktop: 245, mobile: 180 },
-  { date: "2024-04-08", desktop: 409, mobile: 320 },
-  { date: "2024-04-09", desktop: 59, mobile: 110 },
-  { date: "2024-04-10", desktop: 261, mobile: 190 },
-  { date: "2024-04-11", desktop: 327, mobile: 350 },
-  { date: "2024-04-12", desktop: 292, mobile: 210 },
-  { date: "2024-04-13", desktop: 342, mobile: 380 },
-  { date: "2024-04-14", desktop: 137, mobile: 220 },
-  { date: "2024-04-15", desktop: 120, mobile: 170 },
-  { date: "2024-04-16", desktop: 138, mobile: 190 },
-  { date: "2024-04-17", desktop: 446, mobile: 360 },
-  { date: "2024-04-18", desktop: 364, mobile: 410 },
-  { date: "2024-04-19", desktop: 243, mobile: 180 },
-  { date: "2024-04-20", desktop: 89, mobile: 150 },
-  { date: "2024-04-21", desktop: 137, mobile: 200 },
-  { date: "2024-04-22", desktop: 224, mobile: 170 },
-  { date: "2024-04-23", desktop: 138, mobile: 230 },
-  { date: "2024-04-24", desktop: 387, mobile: 290 },
-  { date: "2024-04-25", desktop: 215, mobile: 250 },
-  { date: "2024-04-26", desktop: 75, mobile: 130 },
-  { date: "2024-04-27", desktop: 383, mobile: 420 },
-  { date: "2024-04-28", desktop: 122, mobile: 180 },
-  { date: "2024-04-29", desktop: 315, mobile: 240 },
-  { date: "2024-04-30", desktop: 454, mobile: 380 },
-  { date: "2024-05-01", desktop: 165, mobile: 220 },
-  { date: "2024-05-02", desktop: 293, mobile: 310 },
-  { date: "2024-05-03", desktop: 247, mobile: 190 },
-  { date: "2024-05-04", desktop: 385, mobile: 420 },
-  { date: "2024-05-05", desktop: 481, mobile: 390 },
-  { date: "2024-05-06", desktop: 498, mobile: 520 },
-  { date: "2024-05-07", desktop: 388, mobile: 300 },
-  { date: "2024-05-08", desktop: 149, mobile: 210 },
-  { date: "2024-05-09", desktop: 227, mobile: 180 },
-  { date: "2024-05-10", desktop: 293, mobile: 330 },
-  { date: "2024-05-11", desktop: 335, mobile: 270 },
-  { date: "2024-05-12", desktop: 197, mobile: 240 },
-  { date: "2024-05-13", desktop: 197, mobile: 160 },
-  { date: "2024-05-14", desktop: 448, mobile: 490 },
-  { date: "2024-05-15", desktop: 473, mobile: 380 },
-  { date: "2024-05-16", desktop: 338, mobile: 400 },
-  { date: "2024-05-17", desktop: 499, mobile: 420 },
-  { date: "2024-05-18", desktop: 315, mobile: 350 },
-  { date: "2024-05-19", desktop: 235, mobile: 180 },
-  { date: "2024-05-20", desktop: 177, mobile: 230 },
-  { date: "2024-05-21", desktop: 82, mobile: 140 },
-  { date: "2024-05-22", desktop: 81, mobile: 120 },
-  { date: "2024-05-23", desktop: 252, mobile: 290 },
-  { date: "2024-05-24", desktop: 294, mobile: 220 },
-  { date: "2024-05-25", desktop: 201, mobile: 250 },
-  { date: "2024-05-26", desktop: 213, mobile: 170 },
-  { date: "2024-05-27", desktop: 420, mobile: 460 },
-  { date: "2024-05-28", desktop: 233, mobile: 190 },
-  { date: "2024-05-29", desktop: 78, mobile: 130 },
-  { date: "2024-05-30", desktop: 340, mobile: 280 },
-  { date: "2024-05-31", desktop: 178, mobile: 230 },
-  { date: "2024-06-01", desktop: 178, mobile: 200 },
-  { date: "2024-06-02", desktop: 470, mobile: 410 },
-  { date: "2024-06-03", desktop: 103, mobile: 160 },
-  { date: "2024-06-04", desktop: 439, mobile: 380 },
-  { date: "2024-06-05", desktop: 88, mobile: 140 },
-  { date: "2024-06-06", desktop: 294, mobile: 250 },
-  { date: "2024-06-07", desktop: 323, mobile: 370 },
-  { date: "2024-06-08", desktop: 385, mobile: 320 },
-  { date: "2024-06-09", desktop: 438, mobile: 480 },
-  { date: "2024-06-10", desktop: 155, mobile: 200 },
-  { date: "2024-06-11", desktop: 92, mobile: 150 },
-  { date: "2024-06-12", desktop: 492, mobile: 420 },
-  { date: "2024-06-13", desktop: 81, mobile: 130 },
-  { date: "2024-06-14", desktop: 426, mobile: 380 },
-  { date: "2024-06-15", desktop: 307, mobile: 350 },
-  { date: "2024-06-16", desktop: 371, mobile: 310 },
-  { date: "2024-06-17", desktop: 475, mobile: 520 },
-  { date: "2024-06-18", desktop: 107, mobile: 170 },
-  { date: "2024-06-19", desktop: 341, mobile: 290 },
-  { date: "2024-06-20", desktop: 408, mobile: 450 },
-  { date: "2024-06-21", desktop: 169, mobile: 210 },
-  { date: "2024-06-22", desktop: 317, mobile: 270 },
-  { date: "2024-06-23", desktop: 480, mobile: 530 },
-  { date: "2024-06-24", desktop: 132, mobile: 180 },
-  { date: "2024-06-25", desktop: 141, mobile: 190 },
-  { date: "2024-06-26", desktop: 434, mobile: 380 },
-  { date: "2024-06-27", desktop: 448, mobile: 490 },
-  { date: "2024-06-28", desktop: 149, mobile: 200 },
-  { date: "2024-06-29", desktop: 103, mobile: 160 },
-  { date: "2024-06-30", desktop: 446, mobile: 400 },
-];
-
-const chartConfig = {
-  visitors: {
-    label: "Visitors",
-  },
-  desktop: {
-    label: "Desktop",
-    color: "var(--primary)",
-  },
-  mobile: {
-    label: "Mobile",
-    color: "var(--primary)",
-  },
-} satisfies ChartConfig;
+const ranges = [
+  { days: visitors.length, label: "Last3Months" },
+  { days: 30, label: "Last30Days" },
+  { days: 7, label: "Last7Days" },
+] as const;
 
 export function ChartAreaInteractive() {
   const t = useTranslations("dashboard");
   const format = useFormatter();
-  const isMobile = useIsMobile();
-  const [timeRange, setTimeRange] = React.useState("90d");
-
-  React.useEffect(() => {
-    if (isMobile) {
-      setTimeRange("7d");
-    }
-  }, [isMobile]);
-
-  const filteredData = chartData.filter((item) => {
-    const date = new Date(item.date);
-    const referenceDate = new Date("2024-06-30");
-    let daysToSubtract = 90;
-    if (timeRange === "30d") {
-      daysToSubtract = 30;
-    } else if (timeRange === "7d") {
-      daysToSubtract = 7;
-    }
-    const startDate = new Date(referenceDate);
-    startDate.setDate(startDate.getDate() - daysToSubtract);
-    return date >= startDate;
-  });
-
+  const [days, setDays] = React.useState(30);
+  const filteredData = visitors.slice(-days);
+  const items = ranges.map((range) => ({
+    value: String(range.days),
+    label: t(range.label),
+  }));
+  const config = {
+    desktop: { label: t("desktop"), color: "var(--chart-1)" },
+    mobile: { label: t("mobile"), color: "var(--chart-2)" },
+  } satisfies ChartConfig;
+  const total = filteredData.reduce(
+    (sum, row) => sum + row.desktop + row.mobile,
+    0,
+  );
+  const chartId = React.useId();
   return (
-    <Card className="@container/card">
-      <CardHeader>
-        <CardTitle>
+    <Card className="@container/card py-5">
+      <CardHeader className="items-center gap-2 px-5">
+        <CardTitle className="text-sm text-muted-foreground">
           <Copy id="TotalVisitors" />
         </CardTitle>
-        <CardDescription>
-          <span className="hidden @[540px]/card:block">
-            <Copy id="TotalForTheLast3Months" />
-          </span>
-          <span className="@[540px]/card:hidden">
-            <Copy id="Last3Months" />
-          </span>
+        <CardDescription
+          className="text-2xl font-semibold tracking-tight text-foreground tabular-nums"
+          aria-live="polite"
+        >
+          {format.number(total)}
         </CardDescription>
-        <CardAction>
+        <CardAction className="self-center">
           <ToggleGroup
-            type="single"
-            value={timeRange}
-            onValueChange={setTimeRange}
-            variant="outline"
-            className="hidden *:data-[slot=toggle-group-item]:!px-4 @[767px]/card:flex"
+            aria-label={t("selectView")}
+            value={[String(days)]}
+            onValueChange={([value]) => {
+              if (value) setDays(Number(value));
+            }}
+            size="sm"
+            className="hidden bg-muted p-1 @[600px]/card:flex"
           >
-            <ToggleGroupItem value="90d">
-              <Copy id="Last3Months" />
-            </ToggleGroupItem>
-            <ToggleGroupItem value="30d">
-              <Copy id="Last30Days" />
-            </ToggleGroupItem>
-            <ToggleGroupItem value="7d">
-              <Copy id="Last7Days" />
-            </ToggleGroupItem>
+            {items.map(({ label, value }) => (
+              <ToggleGroupItem
+                key={value}
+                value={value}
+                className="px-3 text-muted-foreground data-pressed:bg-card data-pressed:text-foreground data-pressed:shadow-xs"
+              >
+                {label}
+              </ToggleGroupItem>
+            ))}
           </ToggleGroup>
-          <Select value={timeRange} onValueChange={setTimeRange}>
+          <Select
+            items={items}
+            value={String(days)}
+            onValueChange={(value) => {
+              if (value) setDays(Number(value));
+            }}
+          >
             <SelectTrigger
-              className="flex w-40 **:data-[slot=select-value]:block **:data-[slot=select-value]:truncate @[767px]/card:hidden"
+              className="max-w-36 @[600px]/card:hidden"
               size="sm"
               aria-label={t("selectView")}
             >
-              <SelectValue placeholder={t("Last3Months")} />
+              <SelectValue />
             </SelectTrigger>
-            <SelectContent className="rounded-xl">
-              <SelectItem value="90d" className="rounded-lg">
-                <Copy id="Last3Months" />
-              </SelectItem>
-              <SelectItem value="30d" className="rounded-lg">
-                <Copy id="Last30Days" />
-              </SelectItem>
-              <SelectItem value="7d" className="rounded-lg">
-                <Copy id="Last7Days" />
-              </SelectItem>
+            <SelectContent align="end" alignItemWithTrigger={false}>
+              {items.map(({ value, label }) => (
+                <SelectItem key={value} value={value}>
+                  {label}
+                </SelectItem>
+              ))}
             </SelectContent>
           </Select>
         </CardAction>
       </CardHeader>
-      <CardContent className="px-2 pt-4 sm:px-6 sm:pt-6">
+      <CardContent className="px-3 sm:px-5">
+        <div className="mb-5 flex gap-4 text-xs text-muted-foreground">
+          {Object.values(config).map(({ color, label }) => (
+            <span className="flex items-center gap-1.5" key={color}>
+              <span
+                style={{ background: color }}
+                className="size-2 rounded-full"
+              />
+              {label}
+            </span>
+          ))}
+        </div>
         <ChartContainer
-          config={{
-            ...chartConfig,
-            visitors: { ...chartConfig.visitors, label: t("visitors") },
-            desktop: { ...chartConfig.desktop, label: t("desktop") },
-            mobile: { ...chartConfig.mobile, label: t("mobile") },
-          }}
-          className="aspect-auto h-[250px] w-full"
+          config={config}
+          className="aspect-auto h-[230px] w-full"
         >
           <AreaChart data={filteredData}>
             <defs>
-              <linearGradient id="fillDesktop" x1="0" y1="0" x2="0" y2="1">
+              <linearGradient
+                id={`${chartId}-desktop`}
+                x1="0"
+                y1="0"
+                x2="0"
+                y2="1"
+              >
                 <stop
                   offset="5%"
                   stopColor="var(--color-desktop)"
-                  stopOpacity={1.0}
+                  stopOpacity={0.25}
                 />
                 <stop
                   offset="95%"
                   stopColor="var(--color-desktop)"
-                  stopOpacity={0.1}
+                  stopOpacity={0}
                 />
               </linearGradient>
-              <linearGradient id="fillMobile" x1="0" y1="0" x2="0" y2="1">
+              <linearGradient
+                id={`${chartId}-mobile`}
+                x1="0"
+                y1="0"
+                x2="0"
+                y2="1"
+              >
                 <stop
                   offset="5%"
                   stopColor="var(--color-mobile)"
-                  stopOpacity={0.8}
+                  stopOpacity={0.15}
                 />
                 <stop
                   offset="95%"
                   stopColor="var(--color-mobile)"
-                  stopOpacity={0.1}
+                  stopOpacity={0}
                 />
               </linearGradient>
             </defs>
-            <CartesianGrid vertical={false} />
+            <CartesianGrid vertical={false} strokeDasharray="3 4" />
             <XAxis
               dataKey="date"
               tickLine={false}
@@ -298,15 +206,17 @@ export function ChartAreaInteractive() {
             />
             <Area
               dataKey="mobile"
-              type="natural"
-              fill="url(#fillMobile)"
+              type="monotone"
+              strokeWidth={2}
+              fill={`url(#${chartId}-mobile)`}
               stroke="var(--color-mobile)"
               stackId="a"
             />
             <Area
               dataKey="desktop"
-              type="natural"
-              fill="url(#fillDesktop)"
+              type="monotone"
+              strokeWidth={2}
+              fill={`url(#${chartId}-desktop)`}
               stroke="var(--color-desktop)"
               stackId="a"
             />

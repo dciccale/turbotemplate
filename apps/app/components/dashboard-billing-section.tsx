@@ -94,13 +94,13 @@ function isActiveSubscriptionStatus(status: string) {
 function badgeClassNameForStatus(status: string) {
   const normalized = normalizeStatus(status);
   if (normalized === "paid" || normalized === "active") {
-    return "border-emerald-500/25 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400";
+    return "border-success/25 bg-success/10 text-success";
   }
   if (normalized === "trialing") {
-    return "border-sky-500/25 bg-sky-500/10 text-sky-700 dark:text-sky-400";
+    return "border-info/25 bg-info/10 text-info";
   }
   if (normalized === "past_due") {
-    return "border-amber-500/25 bg-amber-500/10 text-amber-700 dark:text-amber-400";
+    return "border-warning/25 bg-warning/10 text-warning";
   }
   if (normalized === "open" || normalized === "draft") {
     return "border-border bg-muted text-muted-foreground";

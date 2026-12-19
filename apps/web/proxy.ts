@@ -17,7 +17,6 @@ export default function proxy(request: NextRequest) {
     const locale = parseLocale(pathname.split("/")[1]) ?? "en";
     const headers = new Headers(request.headers);
     headers.set("x-site-locale", locale);
-    headers.set("x-public-search", request.nextUrl.search);
     const response = NextResponse.next({ request: { headers } });
     response.headers.set("Content-Language", locale);
     return response;
@@ -45,7 +44,6 @@ export default function proxy(request: NextRequest) {
     url.pathname = `/${locale}${resolved.route === "/" ? "" : resolved.route}`;
     const headers = new Headers(request.headers);
     headers.set("x-site-locale", locale);
-    headers.set("x-public-search", request.nextUrl.search);
     response = NextResponse.rewrite(url, { request: { headers } });
   }
   response.headers.set("Content-Language", locale);

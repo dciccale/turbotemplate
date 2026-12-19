@@ -32,6 +32,7 @@ export function LanguageSwitcher() {
           </p>
         </div>
         <Select
+          items={localeNames}
           value={locale}
           disabled={saving}
           onValueChange={(value) => {
@@ -49,7 +50,7 @@ export function LanguageSwitcher() {
           >
             <SelectValue />
           </SelectTrigger>
-          <SelectContent position="popper" align="end">
+          <SelectContent alignItemWithTrigger={false} align="end">
             {locales.map((value) => (
               <SelectItem key={value} value={value}>
                 <span lang={value}>{localeNames[value]}</span>

@@ -10,7 +10,7 @@ import data from "./data.json";
 export default function Page() {
   const t = useTranslations("dashboard");
   return (
-    <AppShell title={t("Dashboard")} subtitle={t("Overview")}>
+    <AppShell title={t("Dashboard")}>
       <SectionCards />
       <div className="px-4 lg:px-6">
         <ChartAreaInteractive />

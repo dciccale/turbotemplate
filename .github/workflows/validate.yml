@@ -22,3 +22,8 @@ jobs:
       - run: bun run check-i18n
       - run: bun run test
       - run: bun run check-template
+      - run: bunx playwright install --with-deps --only-shell chromium
+        working-directory: apps/web
+      - run: bunx turbo run test:browser --filter=web
+        env:
+          APP_ORIGIN: http://localhost:3001

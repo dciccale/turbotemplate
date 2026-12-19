@@ -11,83 +11,59 @@ import { Button } from "@turbotemplate/ui/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuItem,
+  DropdownMenuLinkItem,
   DropdownMenuTrigger,
 } from "@turbotemplate/ui/components/ui/dropdown-menu";
-import { Check, Languages } from "lucide-react";
+import { Check, ChevronDown, Globe } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
-import { useEffect, useRef, useState } from "react";
-export function LanguageSwitcher({ search }: { search: string }) {
+import { useState } from "react";
+
+export function LanguageSwitcher() {
   const locale = parseLocale(useLocale()) ?? "en";
-  const pathname = usePathname();
-  const [suffix, setSuffix] = useState(search);
+  const route = publicRoute(usePathname())?.route ?? "/";
+  const [suffix, setSuffix] = useState("");
   const t = useTranslations("common");
-  const [open, setOpen] = useState(false);
-  const closeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
-    undefined,
-  );
-  const cancelClose = () => clearTimeout(closeTimer.current);
-  const scheduleClose = () => {
-    cancelClose();
-    closeTimer.current = setTimeout(() => setOpen(false), 150);
-  };
-  useEffect(() => () => clearTimeout(closeTimer.current), []);
-  useEffect(() => {
-    if (!pathname) return;
-    const update = () =>
-      setSuffix(window.location.search + window.location.hash);
-    update();
-    window.addEventListener("hashchange", update);
-    return () => window.removeEventListener("hashchange", update);
-  }, [pathname]);
-  const route = publicRoute(pathname)?.route ?? "/";
   return (
-    <DropdownMenu open={open} onOpenChange={setOpen} modal={false}>
-      <DropdownMenuTrigger asChild>
-        <Button
-          variant="ghost"
-          size="icon-sm"
-          aria-label={t("language")}
-          onPointerEnter={(event) => {
-            if (event.pointerType !== "mouse") return;
-            cancelClose();
-            setOpen(true);
-          }}
-          onPointerLeave={(event) => {
-            if (event.pointerType === "mouse") scheduleClose();
-          }}
-        >
-          <Languages aria-hidden="true" />
-        </Button>
+    <DropdownMenu
+      modal={false}
+      onOpenChange={(open) => {
+        if (open) setSuffix(window.location.search + window.location.hash);
+      }}
+    >
+      <DropdownMenuTrigger
+        render={
+          <Button
+            variant="ghost"
+            className="gap-1.5 px-2 text-xs uppercase"
+            aria-label={t("language")}
+          />
+        }
+      >
+        <Globe aria-hidden="true" />
+        {locale}
+        <ChevronDown className="size-3 text-muted-foreground" />
       </DropdownMenuTrigger>
       <DropdownMenuContent
         align="end"
         className="w-40"
         aria-label={t("language")}
-        onPointerEnter={cancelClose}
-        onPointerLeave={(event) => {
-          if (event.pointerType === "mouse") scheduleClose();
-        }}
       >
         {locales.map((language) => (
-          <DropdownMenuItem key={language} asChild>
-            <a
-              href={`/language?locale=${language}&next=${encodeURIComponent(`${publicPath(route, language, true)}${suffix}`)}`}
-              hrefLang={language}
-              lang={language}
-              aria-current={language === locale ? "true" : undefined}
-              className="flex items-center justify-between px-3 py-2"
-              onClick={() => {
-                writeBrowserPreference({ source: "visitor", locale: language });
-              }}
-            >
-              {localeNames[language]}
-              {language === locale ? (
-                <Check aria-hidden="true" className="size-4" />
-              ) : null}
-            </a>
-          </DropdownMenuItem>
+          <DropdownMenuLinkItem
+            key={language}
+            onClick={() =>
+              writeBrowserPreference({ source: "visitor", locale: language })
+            }
+            href={`/language?locale=${language}&next=${encodeURIComponent(publicPath(route, language, true) + suffix)}`}
+            hrefLang={language}
+            lang={language}
+            aria-current={language === locale ? "true" : undefined}
+            className="justify-between px-3 py-2"
+          >
+            {localeNames[language]}
+            {language === locale ? <Check aria-hidden="true" /> : null}
+          </DropdownMenuLinkItem>
         ))}
       </DropdownMenuContent>
     </DropdownMenu>

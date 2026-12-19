@@ -14,6 +14,7 @@ import {
   DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
+  DropdownMenuLinkItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@turbotemplate/ui/components/ui/dropdown-menu";
@@ -25,7 +26,6 @@ import {
 } from "@turbotemplate/ui/components/ui/sidebar";
 import { cn } from "@turbotemplate/ui/lib/utils";
 import {
-  Bell,
   CreditCard,
   LogOut,
   MoreVertical,
@@ -76,60 +76,48 @@ export function NavUser() {
     <SidebarMenu>
       <SidebarMenuItem>
         <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <SidebarMenuButton
-              size="lg"
-              className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
-            >
-              <ProfileAvatar user={user} grayscale={true} />
-              <MoreVertical className="ml-auto size-4" />
-            </SidebarMenuButton>
+          <DropdownMenuTrigger
+            render={
+              <SidebarMenuButton
+                size="lg"
+                className="aria-expanded:bg-sidebar-accent"
+              />
+            }
+          >
+            <ProfileAvatar user={user} grayscale />
+            <MoreVertical className="ml-auto size-4" />
           </DropdownMenuTrigger>
           <DropdownMenuContent
-            className="w-(--radix-dropdown-menu-trigger-width) min-w-56 rounded-lg"
+            className="w-(--anchor-width) min-w-56 rounded-lg"
             side={isMobile ? "bottom" : "right"}
             align="end"
             sideOffset={4}
           >
-            <DropdownMenuLabel className="p-0 font-normal">
-              <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
-                <ProfileAvatar user={user} />
-              </div>
-            </DropdownMenuLabel>
+            <DropdownMenuGroup>
+              <DropdownMenuLabel className="p-0 font-normal">
+                <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
+                  <ProfileAvatar user={user} />
+                </div>
+              </DropdownMenuLabel>
+            </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
               <DropdownMenuItem onClick={() => openUserProfile()}>
                 <UserCircle />
                 {t("account")}
               </DropdownMenuItem>
-              <DropdownMenuItem>
-                <a href={marketingUrl} className="flex items-center gap-1.5">
-                  <AppIcon />
-                  <Copy id="Web" />
-                </a>
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                <Link
-                  href="/billing"
-                  className="flex w-full items-center gap-1.5"
-                >
-                  <CreditCard />
-                  {t("billing")}
-                </Link>
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                <Bell />
-                <Copy id="Notifications" />
-              </DropdownMenuItem>
-            </DropdownMenuGroup>
-            <DropdownMenuSeparator />
-            <DropdownMenuGroup>
-              <DropdownMenuItem asChild>
-                <Link href="/settings">
-                  <Settings />
-                  {t("settings")}
-                </Link>
-              </DropdownMenuItem>
+              <DropdownMenuLinkItem href={marketingUrl}>
+                <AppIcon />
+                <Copy id="Web" />
+              </DropdownMenuLinkItem>
+              <DropdownMenuLinkItem render={<Link href="/billing" />}>
+                <CreditCard />
+                {t("billing")}
+              </DropdownMenuLinkItem>
+              <DropdownMenuLinkItem render={<Link href="/settings" />}>
+                <Settings />
+                {t("settings")}
+              </DropdownMenuLinkItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuItem

@@ -14,12 +14,11 @@ export function ThemeToggle({ size = "icon", label }: ThemeToggleProps) {
 
   return (
     <Button
-      variant="outline"
+      variant="ghost"
       size={size}
       aria-label={label}
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
     >
-      {/* sun/moon icons */}
       <Sun className="dark:hidden" />
       <Moon className="hidden dark:block" />
     </Button>

@@ -3,20 +3,16 @@
 some notes:
 https://www.arhamhumayun.com/blog/streamed-ai-response
 
-This repository is a Turborepo-managed monorepo with two Next.js apps and a shared UI package. ESLint has been replaced by Biome for linting and formatting in apps.
+This Turborepo workspace contains two Next.js apps and four shared TypeScript packages.
 
 ## What's inside
 
-### Apps
-
-- `apps/web`: Public site (Next.js). Rewrites `/app` routes to the application zone via `APP_ORIGIN`.
-- `apps/app`: Application zone (Next.js) served under the base path `/app`.
-
-### Packages
-
-- `packages/ui` (`@turbotemplate/ui`): Shared component library and utilities used by both apps.
-
-All code is TypeScript.
+- `apps/web` serves the public site and forwards `/app` requests to `APP_ORIGIN`. The public pages work without Clerk or Convex credentials.
+- `apps/app` serves the authenticated dashboard, billing, and settings under `/app`. The chart and documents use sample data. Document edits stay in memory until you leave the page.
+- `packages/ui` provides shadcn components, Base UI controls, theme tokens, and shared hooks.
+- `packages/i18n` contains the English and Spanish catalogs and validation tools.
+- `packages/backend` contains the Convex functions and service integrations.
+- `packages/emails` contains the transactional email templates and preview.
 
 ## Product requirements
 
@@ -24,8 +20,8 @@ All code is TypeScript.
 
 ## Requirements
 
-- Node.js ≥ 18
-- Bun (repo is configured with `packageManager: bun@1.3.9`)
+- Node.js 26 LTS (see `engines.node` in `package.json` for all supported versions)
+- Bun (repo is configured with `packageManager: bun@1.5.0`)
 
 ## Install
 
@@ -77,23 +73,12 @@ bunx turbo run build --filter=app
 
 ## Linting and formatting (Biome)
 
-We use Biome instead of ESLint/Prettier inside apps.
-
-From the repo root (runs across workspaces via Turborepo):
-
-```sh
-bun run lint            # executes "biome check" in each app
-bun run format          # executes "biome format --write" in each app
-```
-
-From an individual app directory:
+Run these commands at the root to check or format the workspace, including the shared UI package.
 
 ```sh
 bun run lint
 bun run format
 ```
-
-Note: The root still includes Prettier primarily for miscellaneous files. Prefer Biome for TypeScript/JavaScript formatting in app workspaces.
 
 ## Type checking
 
@@ -103,19 +88,33 @@ bun run check-types
 
 ## Using the shared UI package
 
-Both apps transpile and consume `@turbotemplate/ui`.
+Both apps import [the same theme](packages/ui/src/styles/globals.css). Change the light and dark values there. Use `brand` for accents, `brand-ink` for small colored text, and `primary` for high-contrast actions. Set status colors with `success`, `warning`, `info`, or `destructive`. Keep page-specific layout in the app.
 
-Example usage:
+[The shadcn configuration](packages/ui/components.json) uses the Base UI Nova style. Use the Base UI `render` prop to compose interactive controls. Use `buttonVariants` on links so each link has a single focus target.
 
-```ts
-import { Button } from "@turbotemplate/ui/components/button";
+```tsx
+import { Button, buttonVariants } from "@turbotemplate/ui/components/ui/button";
+import { SheetTrigger } from "@turbotemplate/ui/components/ui/sheet";
 
-export default function Example() {
-  return <Button>Click me</Button>;
-}
+// Inside a Sheet
+<SheetTrigger render={<Button variant="outline" />}>{label}</SheetTrigger>
+
+// For navigation
+<a className={buttonVariants({size: "lg"})} href={href}>{label}</a>
 ```
 
-Aliases provided by the apps map `ui` and `utils` to the package (see each app's `components.json`).
+Keep translated labels in the apps. Pass labels to controls such as `SheetContent` and `SidebarProvider` when you customize or regenerate components.
+
+## Browser tests
+
+Install Chromium once. Then run the public site tests from the root with port 3210 available. Turborepo builds the site and Playwright starts and stops its production server.
+
+```sh
+bunx playwright install --only-shell chromium
+APP_ORIGIN=http://localhost:3001 bunx turbo run test:browser --filter=web
+```
+
+The tests cover cache headers, keyboard language selection, mobile navigation, theme persistence, the FAQ, and copying the setup commands.
 
 ## Multi‑zone routing
 
@@ -155,4 +154,4 @@ bun run test
 bun run check-template
 ```
 
-Dependencies use the latest stable registry versions checked on 4 November 2026. Use Bun 1.4.0 and Node 24 LTS. Next.js 16.4.5 has a small tracked patch to preserve response `Vary` headers. See the translation guide before upgrading Next.js.
+Direct dependencies were checked against the npm registry on 19 December 2026. Next.js 16.5.3 has a small tracked patch to preserve response `Vary` headers. See the translation guide before upgrading Next.js.

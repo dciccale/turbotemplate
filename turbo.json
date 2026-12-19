@@ -73,6 +73,10 @@
         "^check-i18n"
       ]
     },
+    "test:browser": {
+      "dependsOn": ["build"],
+      "cache": false
+    },
     "check-template": {
       "cache": false
     },

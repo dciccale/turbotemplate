@@ -4,7 +4,7 @@ import {
   SidebarProvider,
 } from "@turbotemplate/ui/components/ui/sidebar";
 import { useTranslations } from "next-intl";
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { AppSidebar } from "@/components/app-sidebar";
 import { SiteHeader } from "@/components/site-header";
 
@@ -13,7 +13,7 @@ export function AppShell({
   subtitle,
   children,
 }: {
-  title?: string;
+  title: string;
   subtitle?: string;
   children: ReactNode;
 }) {
@@ -22,26 +22,17 @@ export function AppShell({
     <SidebarProvider
       labels={{
         toggle: t("sidebar"),
-        title: t("menu"),
-        description: t("menu"),
+        title: t("navigation"),
+        description: t("navigation"),
         close: t("close"),
       }}
-      style={
-        {
-          "--sidebar-width": "calc(var(--spacing) * 72)",
-          "--header-height": "calc(var(--spacing) * 12)",
-        } as CSSProperties
-      }
+      className="**:data-[slot=sidebar-inner]:bg-card"
     >
-      <AppSidebar variant="inset" />
-      <SidebarInset>
-        <SiteHeader title={title ?? t("dashboard")} subtitle={subtitle} />
-        <div className="flex flex-1 flex-col">
-          <div className="@container/main flex flex-1 flex-col gap-2">
-            <div className="flex flex-col gap-4 py-4 md:gap-6 md:py-6">
-              {children}
-            </div>
-          </div>
+      <AppSidebar />
+      <SidebarInset className="min-w-0">
+        <SiteHeader title={title} subtitle={subtitle} />
+        <div className="@container/main mx-auto flex w-full max-w-[90rem] flex-col gap-6 py-6 lg:py-8">
+          {children}
         </div>
       </SidebarInset>
     </SidebarProvider>

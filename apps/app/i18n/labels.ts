@@ -1,32 +1,27 @@
 import type en from "@turbotemplate/i18n/messages/en.json";
 
-const dashboardLabels: Record<string, keyof typeof en.dashboard> = {
-  Dashboard: "Dashboard",
-  Billing: "Billing",
-  Lifecycle: "Lifecycle",
-  Analytics: "Analytics",
-  Projects: "Projects",
-  Team: "Team",
-  Settings: "Settings",
-  GetHelp: "GetHelp",
-  Search: "Search",
-  DataLibrary: "DataLibrary",
-  Reports: "Reports",
-  WordAssistant: "WordAssistant",
-  CoverPage: "CoverPage",
-  TableOfContents: "TableOfContents",
+export const documentTypes = {
+  "Cover page": "CoverPage",
+  "Table of contents": "TableOfContents",
   Narrative: "Narrative",
   Financial: "Financial",
   Legal: "Legal",
-  PlainLanguage: "PlainLanguage",
+  "Plain language": "PlainLanguage",
   Planning: "Planning",
   Research: "Research",
-  TechnicalContent: "TechnicalContent",
+  "Technical content": "TechnicalContent",
   Visual: "Visual",
+} satisfies Record<string, keyof typeof en.dashboard>;
+
+export const documentStatuses = {
+  "Not Started": "NotStarted",
+  "In Process": "InProcess",
   Done: "Done",
-  InProcess: "InProcess",
-  InProgress: "InProgress",
-  NotStarted: "NotStarted",
+} satisfies Record<string, keyof typeof en.dashboard>;
+
+const dashboardLabels: Record<string, keyof typeof en.dashboard> = {
+  ...documentTypes,
+  ...documentStatuses,
   type: "Type",
   status: "Status",
   target: "Target",
