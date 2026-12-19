@@ -6,6 +6,7 @@
   "main": "convex/_generated/api.js",
   "types": "convex/_generated/api.d.ts",
   "exports": {
+    "./billing": "./billing.ts",
     "./api": {
       "types": "./convex/_generated/api.d.ts",
       "default": "./convex/_generated/api.js"

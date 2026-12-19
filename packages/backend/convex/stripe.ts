@@ -1,7 +1,8 @@
 import { StripeSubscriptions } from "@convex-dev/stripe";
 import type { Locale } from "@turbotemplate/i18n";
-import { ConvexError, v } from "convex/values";
+import { ConvexError, type Infer, v } from "convex/values";
 import StripeSDK from "stripe";
+import { isManagedSubscriptionStatus, selectSubscription } from "../billing";
 import { components } from "./_generated/api";
 import {
   type ActionCtx,
@@ -141,15 +142,6 @@ function intervalPriority(interval?: string | null): number {
   if (interval === "day") return 3;
   if (!interval) return 10;
   return 99;
-}
-
-function isManagedSubscriptionStatus(status: string): boolean {
-  const normalized = status.trim().toLowerCase();
-  return (
-    normalized === "active" ||
-    normalized === "trialing" ||
-    normalized === "past_due"
-  );
 }
 
 function asActiveProduct(
@@ -423,15 +415,7 @@ async function resolveCurrentUserBillingContext(
     components.stripe.public.listSubscriptionsByUserId,
     { userId: currentUser.userId },
   );
-  const sortedSubscriptions = [...subscriptions].sort(
-    (a, b) => b.currentPeriodEnd - a.currentPeriodEnd,
-  );
-  const subscription =
-    sortedSubscriptions.find((candidate) =>
-      isManagedSubscriptionStatus(candidate.status),
-    ) ??
-    sortedSubscriptions[0] ??
-    null;
+  const subscription = selectSubscription(subscriptions);
 
   if (subscription?.stripeCustomerId) {
     return {
@@ -537,7 +521,9 @@ export const listInvoicesForCurrentUser = action({
       stripe,
       customerId,
     );
-    const invoices = stripeInvoices.map((invoice) => ({
+    const invoices = stripeInvoices.map<
+      Infer<typeof stripeInvoiceSummaryValidator>
+    >((invoice) => ({
       stripeInvoiceId: invoice.id,
       stripeCustomerId:
         typeof invoice.customer === "string" ? invoice.customer : customerId,
