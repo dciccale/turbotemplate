@@ -11,7 +11,8 @@
     "format": "biome check --write",
     "check-types": "next typegen && tsc --noEmit",
     "check-i18n": "check-ui-copy app components",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:auth": "playwright test"
   },
   "dependencies": {
     "@clerk/localizations": "^4.30.0",
@@ -40,6 +41,8 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.11",
+    "@clerk/testing": "2.3.22",
+    "@playwright/test": "1.66.1",
     "@tailwindcss/postcss": "^4.3.5",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/react": "^16.3.3",

@@ -116,6 +116,17 @@ APP_ORIGIN=http://localhost:3001 bunx turbo run test:browser --filter=web
 
 The tests cover cache headers, keyboard language selection, mobile navigation, theme persistence, the FAQ, and copying the setup commands.
 
+### Signed-in browser test
+
+Use an existing account in your Clerk development instance and a working Convex deployment. Configure the app as described in [the app setup](apps/app/.env.example). Set `E2E_CLERK_USER_EMAIL` in your shell or in `apps/app/.env.local`. Run these commands from the root with port 3211 available.
+
+```sh
+bun run --filter app build
+bun run --filter app test:auth
+```
+
+This optional test uses Clerk's test helper to create a session. It checks the signed-out redirect, dashboard, settings, invoices, and session persistence. It signs out of the test browser when done. The test does not change account settings or subscriptions. It runs separately from CI and disables browser recordings. The billing component tests simulate Stripe actions, including immediate cancellation.
+
 ## Multi‑zone routing
 
 - `apps/app` has `basePath: "/app"`.
