@@ -3,6 +3,7 @@ import { ThemeToggle } from "@turbotemplate/ui/components/theme-toggle";
 import { Separator } from "@turbotemplate/ui/components/ui/separator";
 import { SidebarTrigger } from "@turbotemplate/ui/components/ui/sidebar";
 import { useTranslations } from "next-intl";
+import { AssistantHeaderSlot } from "@/components/features/app-shell-assistant-slot";
 
 export function SiteHeader({
   title,
@@ -13,7 +14,7 @@ export function SiteHeader({
 }) {
   const t = useTranslations("common");
   return (
-    <header className="flex min-h-18 shrink-0 items-center border-b bg-card py-3">
+    <header className="sticky top-0 z-20 flex min-h-18 shrink-0 items-center border-b bg-card py-3">
       <div className="flex w-full items-center gap-1 px-4 lg:gap-2 lg:px-6">
         <SidebarTrigger className="-ml-1" />
         <Separator
@@ -27,6 +28,7 @@ export function SiteHeader({
           ) : null}
         </div>
         <div className="ml-auto flex items-center gap-2">
+          <AssistantHeaderSlot />
           <ThemeToggle label={t("theme")} />
         </div>
       </div>

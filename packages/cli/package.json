@@ -1,0 +1,41 @@
+{
+  "name": "@turbotemplate/cli",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Command-line interface, local stdio MCP server, and hosted HTTP MCP handler.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./mcp-hosted": "./src/mcp-hosted.ts"
+  },
+  "bin": {
+    "turbotemplate": "bin/turbotemplate.js"
+  },
+  "files": [
+    "bin",
+    "dist/cli.js",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "bun build ./src/main.ts --target=bun --outfile=./dist/cli.js",
+    "cli": "bun ./src/main.ts",
+    "check-types": "tsc --noEmit",
+    "lint": "biome check",
+    "format": "biome check --write",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.6.0",
+    "@turbotemplate/cli-contracts": "workspace:*",
+    "commander": "^15.1.0",
+    "picocolors": "^1.1.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@modelcontextprotocol/client": "^2.6.0",
+    "@types/bun": "^1.4.4",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}

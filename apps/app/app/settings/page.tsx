@@ -3,6 +3,7 @@
 import { Languages } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { AppShell } from "@/components/app-shell";
+import { SettingsMcpSlot } from "@/components/features/settings-mcp-slot";
 import { LanguageSwitcher } from "@/components/language-switcher";
 
 export default function SettingsPage() {
@@ -30,6 +31,7 @@ export default function SettingsPage() {
             <LanguageSwitcher />
           </div>
         </section>
+        <SettingsMcpSlot />
       </div>
     </AppShell>
   );

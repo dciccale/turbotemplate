@@ -30,6 +30,15 @@ import type { DataModel } from "./dataModel.js";
 type Env = {
   readonly CONVEX_CLOUD_URL: string;
   readonly CONVEX_SITE_URL: string;
+  readonly ASSISTANT_ENABLED: string | undefined;
+  readonly ASSISTANT_MODEL: string | undefined;
+  readonly ASSISTANT_OPENAI_API_KEY: string | undefined;
+  readonly MCP_API_TOKENS_ENABLED: string | undefined;
+  readonly MCP_OAUTH_CLIENTS: string | undefined;
+  readonly MCP_OAUTH_ENABLED: string | undefined;
+  readonly MCP_OAUTH_RESOURCE: string | undefined;
+  readonly MCP_OAUTH_WEBSITE_URL: string | undefined;
+  readonly OPENAI_API_KEY: string | undefined;
 };
 
 /**

@@ -9,12 +9,15 @@ import { CreditCard, LayoutDashboard, Settings } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { optionalNavPages } from "@/components/features/nav-feature-links";
 
-const pages = [
+const basePages = [
   ["dashboard", "/", LayoutDashboard],
+  ...optionalNavPages,
   ["billing", "/billing", CreditCard],
   ["settings", "/settings", Settings],
 ] as const;
+
 export function NavMain() {
   const t = useTranslations("common");
   const path = usePathname().replace(/^\/app(?=\/|$)/, "") || "/";
@@ -22,7 +25,7 @@ export function NavMain() {
   return (
     <nav>
       <SidebarMenu>
-        {pages.map(([key, href, Icon]) => {
+        {basePages.map(([key, href, Icon]) => {
           const active = path === href || path.startsWith(`${href}/`);
           return (
             <SidebarMenuItem key={href}>

@@ -6,6 +6,10 @@ import {
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import { AppSidebar } from "@/components/app-sidebar";
+import {
+  AssistantPanelSlot,
+  AssistantShellWrapper,
+} from "@/components/features/app-shell-assistant-slot";
 import { SiteHeader } from "@/components/site-header";
 
 export function AppShell({
@@ -30,10 +34,15 @@ export function AppShell({
     >
       <AppSidebar />
       <SidebarInset className="min-w-0">
-        <SiteHeader title={title} subtitle={subtitle} />
-        <div className="@container/main mx-auto flex w-full max-w-[90rem] flex-col gap-6 py-6 lg:py-8">
-          {children}
-        </div>
+        <AssistantShellWrapper viewLabel={title}>
+          <SiteHeader title={title} subtitle={subtitle} />
+          <div className="flex min-w-0 flex-1 items-start">
+            <div className="@container/main mx-auto flex min-w-0 flex-1 max-w-[90rem] flex-col gap-6 py-6 lg:py-8">
+              {children}
+            </div>
+            <AssistantPanelSlot />
+          </div>
+        </AssistantShellWrapper>
       </SidebarInset>
     </SidebarProvider>
   );
