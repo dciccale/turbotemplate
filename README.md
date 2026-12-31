@@ -3,19 +3,34 @@
 some notes:
 https://www.arhamhumayun.com/blog/streamed-ai-response
 
-This Turborepo workspace contains two Next.js apps and four shared TypeScript packages.
+This Turborepo workspace contains two Next.js apps and shared TypeScript packages, including optional baselines for a canonical MCP/CLI gateway and a context-aware in-app AI assistant.
 
 ## What's inside
 
-- `apps/web` serves the public site and forwards `/app` requests to `APP_ORIGIN`. The public pages work without Clerk or Convex credentials.
-- `apps/app` serves the authenticated dashboard, billing, and settings under `/app`. The chart and documents use sample data. Document edits stay in memory until you leave the page.
-- `packages/ui` provides shadcn components, Base UI controls, theme tokens, and shared hooks.
+- `apps/web` serves the public site, forwards `/app` requests to `APP_ORIGIN`, and (when MCP is enabled) hosts the stateless remote MCP endpoint at `/api/mcp`. The public pages work without Clerk or Convex credentials.
+- `apps/app` serves the authenticated dashboard, sample items workspace, billing, OAuth consent (`/app/connect`), and settings under `/app`, plus the resizable side-by-side AI assistant panel (`Cmd+J` / `Ctrl+J`).
+- `packages/ui` provides shadcn components, Base UI controls, Base UI AI Elements, theme tokens, and shared hooks.
 - `packages/i18n` contains the English and Spanish catalogs and validation tools.
-- `packages/backend` contains the Convex functions and service integrations.
+- `packages/backend` contains the Convex functions, shared domain helpers, OAuth 2.1 + gateway routes, Convex Agent assistant, and service integrations.
 - `packages/emails` contains the transactional email templates and preview.
+- `packages/cli-contracts` (optional `--with-mcp`) defines the canonical scopes, Zod operation contracts, and wire schema fixtures.
+- `packages/cli` (optional `--with-mcp`) provides the Bun CLI, local stdio MCP server, and stateless hosted HTTP MCP handler.
 
-## Product requirements
+## Creating a new project
 
+Use `bin/create.sh` to scaffold a new repository. By default, it creates a lean project without the optional MCP/CLI or assistant modules:
+
+```sh
+./bin/create.sh my-app                   # Lean baseline
+./bin/create.sh my-app --with-mcp        # Include canonical MCP server and CLI
+./bin/create.sh my-app --with-assistant  # Include in-app context-aware assistant
+./bin/create.sh my-app --all             # Include both optional features
+```
+
+## Guides
+
+- [MCP Server and CLI Guide](docs/mcp-cli-guide.md): canonical contracts, OAuth 2.1 broker, personal API tokens, local stdio MCP, and remote HTTP MCP.
+- [In-App Assistant Guide](docs/assistant-guide.md): `@convex-dev/agent`, Base UI AI Elements, scoped multi-thread state, direct writes, and reviewable proposals.
 - [English and Spanish internationalization PRD](docs/i18n-prd.md): website routing, app preferences, authentication, billing, emails, and support in generated projects.
 
 ## Requirements
